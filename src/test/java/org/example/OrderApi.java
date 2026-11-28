@@ -15,13 +15,13 @@ public class OrderApi {
                 // передаю POJO объект и тут происходит не явная сериализация
                 .body(order)
                 .when()
-                .post("/api/v1/orders");
+                .post(Endpoints.CREATE_ORDER);
     }
     @Step("Получение списка заказов")
     public Response getOrders() {
         return given()
                 .when()
-                .get("/api/v1/orders");
+                .get(Endpoints.ORDER_LIST);
     }
 
 }

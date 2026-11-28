@@ -17,8 +17,9 @@ public class CourierApi {
                 // передаю POJO объект и тут происходит не явная сериализация
                 .body(courier)
                 .when()
-                .post("/api/v1/courier");
+                .post(Endpoints.CREATE_COURIER);
     }
+
     // метод для авторизации курьера
     @Step("Курьер логинится в системе")
     public Response login(CourierForLogin courier) {
@@ -26,13 +27,14 @@ public class CourierApi {
                 .header("Content-type", "application/json")
                 .body(courier)
                 .when()
-                .post("/api/v1/courier/login");
+                .post(Endpoints.LOGIN_COURIER);
     }
+
     // метод для удаления курьера, тело тут передавать не нужно, только id курьера в URL
     @Step("Удаление курьера по ID")
     public void delete(int idCourier) {
-            given()
+        given()
                 .when()
-                .delete("/api/v1/courier/" + idCourier);
+                .delete(Endpoints.DELETE_COURIER + idCourier);
     }
 }
